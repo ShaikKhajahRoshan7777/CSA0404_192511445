@@ -1,6 +1,6 @@
-# CSA04 Operating Systems - Assignment 1 (CO1): Smart Metro Rail Network
+# CSA0404 Operating Systems - Assignment 1 (CO1): Smart Metro Rail Network
 
-Name: ____________    Register number: ____________
+Name: SHAIK KHAJAH ROSHAN    Register number: 192511445
 
 - Compiler: gcc 13.3.0
 - Linux: Ubuntu 24.04.5 LTS (single-CPU virtual machine). Replace with your own versions after running.
