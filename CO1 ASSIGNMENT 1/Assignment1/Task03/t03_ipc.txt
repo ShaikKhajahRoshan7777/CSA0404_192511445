@@ -1,0 +1,3 @@
+$ ./ipc_cost
+direct system call     : 68 ns
+message round trip     : 1558 ns

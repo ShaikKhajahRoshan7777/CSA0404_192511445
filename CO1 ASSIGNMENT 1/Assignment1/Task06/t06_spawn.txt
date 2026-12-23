@@ -1,0 +1,4 @@
+$ ./spawn_bench
+fork+exec   : 0.687 s for 1000
+posix_spawn : 0.638 s for 1000
+threads     : 0.006 s for 1000 (no new program)

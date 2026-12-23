@@ -1,0 +1,9 @@
+$ time ./getpid_loop
+real 0.068 s   user 0.036 s   sys 0.032 s
+$ time ./func_loop
+real 0.001 s   user 0.001 s   sys 0.000 s
+$ ./fork1000
+1000 fork+wait: 0.037 s (36.7 us each)
+$ ./vdso
+clock_gettime via vDSO   : 22.0 ns/call
+clock_gettime via syscall: 107.6 ns/call

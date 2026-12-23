@@ -1,0 +1,11 @@
+$ dmesg | head -4 | cut -c1-88
+[    0.000000] Linux version 6.18.44-fc-v4990 (builder@sandboxing) (gcc (GCC) 16.2.0, GN
+[    0.000000] Command line: console=ttyS0 quiet reboot=k panic=1 nomodule random.trust_
+[    0.000000] x86/split lock detection: #DB: warning on user-space bus_locks
+[    0.000000] BIOS-provided physical RAM map:
+$ systemd-analyze
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+$ ps -p 1 -o pid,comm
+  PID COMMAND
+    1 process_api

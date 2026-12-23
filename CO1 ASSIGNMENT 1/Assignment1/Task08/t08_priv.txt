@@ -1,0 +1,3 @@
+$ ./privileged
+cli: blocked by CPU, signal 11
+hlt: blocked by CPU, signal 11

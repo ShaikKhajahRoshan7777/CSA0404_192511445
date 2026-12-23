@@ -1,0 +1,5 @@
+$ gcc -std=c11 -Wall -Wextra -D_DEFAULT_SOURCE count_lines.c -o count_lines && ./count_lines
+lines 5, bytes 69, read() calls 3
+$ ./count_lines_8; ./count_lines_4096
+lines 5, bytes 69, read() calls 10
+lines 5, bytes 69, read() calls 2

@@ -1,0 +1,10 @@
+$ for each file size and buffer: ./count_bench FILE BUF
+bytes 69, buffer 8, read() calls 10
+bytes 69, buffer 64, read() calls 3
+bytes 69, buffer 4096, read() calls 2
+bytes 65536, buffer 8, read() calls 8193
+bytes 65536, buffer 64, read() calls 1025
+bytes 65536, buffer 4096, read() calls 17
+bytes 1048576, buffer 8, read() calls 131073
+bytes 1048576, buffer 64, read() calls 16385
+bytes 1048576, buffer 4096, read() calls 257

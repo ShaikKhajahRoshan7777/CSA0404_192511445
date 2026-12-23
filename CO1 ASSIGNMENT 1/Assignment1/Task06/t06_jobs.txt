@@ -1,0 +1,4 @@
+$ ./jobs
+job A: exited with status 0
+job B: exited with status 7
+job C: killed by signal 9

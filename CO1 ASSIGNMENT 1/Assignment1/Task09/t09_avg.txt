@@ -1,0 +1,9 @@
+$ ./avg_access
+case A: cache 90.0%, memory 99.00% -> 110.800 ns
+case B: cache 98.0%, memory 99.90% -> 4.978 ns
+case C: cache 99.0%, memory 99.99% -> 2.090 ns
+$ ./sensitivity
+case A base         : 110.800 ns
+cache hit  +1%      : 99.820 ns (saves 10.980)
+memory hit +0.1%    : 100.810 ns (saves 9.990)
+SSD share in case A : 90.3%

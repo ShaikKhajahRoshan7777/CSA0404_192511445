@@ -1,0 +1,10 @@
+$ strace -e trace=read,write,openat ./count_lines   # loader lines omitted
+openat(AT_FDCWD, "events.log", O_WRONLY|O_CREAT|O_TRUNC, 0644) = 3
+write(3, "train 12 arrived\nplatform 2 clea"..., 69) = 69
+openat(AT_FDCWD, "events.log", O_RDONLY) = 3
+read(3, "train 12 arrived\nplatform 2 clea"..., 64) = 64
+read(3, "ault\n", 64)                   = 5
+read(3, "", 64)                         = 0
+write(1, "lines 5, bytes 69, read() calls "..., 34lines 5, bytes 69, read() calls 3
+) = 34
++++ exited with 0 +++

@@ -1,0 +1,6 @@
+$ ./zombie &  ps -o pid,ppid,stat,cmd
+  PID  PPID STAT CMD
+ 9091  9090 S    ./zombie
+ 9093  9091 Z    [true] <defunct>
+ 9094  9091 Z    [sh] <defunct>
+ 9095  9091 Z    [zombie] <defunct>
