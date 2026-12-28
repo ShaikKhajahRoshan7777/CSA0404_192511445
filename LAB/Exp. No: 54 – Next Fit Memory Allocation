@@ -1,0 +1,41 @@
+#include <stdio.h>
+ 
+int main()
+{
+    int nb, np, i, j, c, last = 0, blk[10], prc[10], alloc[10], orig[10];
+ 
+    printf("Enter number of memory blocks: ");
+    scanf("%d", &nb);
+    printf("Enter size of each block: ");
+    for (j = 0; j < nb; j++) { scanf("%d", &blk[j]); orig[j] = blk[j]; }
+    printf("Enter number of processes: ");
+    scanf("%d", &np);
+    printf("Enter size of each process: ");
+    for (i = 0; i < np; i++) scanf("%d", &prc[i]);
+ 
+    for (i = 0; i < np; i++) {
+        alloc[i] = -1;
+        for (c = 0; c < nb; c++) {
+            j = (last + c) % nb;
+            if (blk[j] >= prc[i]) {
+                alloc[i] = j;
+                blk[j] -= prc[i];
+                last = j;
+                break;
+            }
+        }
+    }
+ 
+    printf("\nProcess\tSize\tBlock\n");
+    for (i = 0; i < np; i++) {
+        if (alloc[i] != -1)
+            printf("P%d\t%d\t%d (%d KB)\n", i + 1, prc[i],
+                   alloc[i] + 1, orig[alloc[i]]);
+        else
+            printf("P%d\t%d\tNot Allocated\n", i + 1, prc[i]);
+    }
+    printf("\nRemaining free space in blocks: ");
+    for (j = 0; j < nb; j++) printf("%d ", blk[j]);
+    printf("\n");
+    return 0;
+}
