@@ -1,0 +1,36 @@
+__declspec(dllexport) double area_circle(double r)
+{
+    return 3.14159 * r * r;
+}
+ 
+__declspec(dllexport) double area_square(double s)
+{
+    return s * s;
+}
+#include <stdio.h>
+#include <windows.h>
+ 
+typedef double (*area_fn)(double);
+ 
+int main()
+{
+    HINSTANCE handle;
+    area_fn fn;
+    const char *name[2] = {"area_circle", "area_square"};
+    int i;
+ 
+    handle = LoadLibraryA("shapes.dll");
+    if (!handle) {
+        printf("LoadLibrary error: %lu\n", GetLastError());
+        return 1;
+    }
+    printf("Library shapes.dll loaded at run time\n");
+    for (i = 0; i < 2; i++) {
+        fn = (area_fn)GetProcAddress(handle, name[i]);
+        if (fn)
+            printf("%s(5.0) = %.2f\n", name[i], fn(5.0));
+    }
+    FreeLibrary(handle);
+    printf("Library unloaded\n");
+    return 0;
+}
