@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <string.h>
+ 
+struct block { char name[10]; int start, size; } mem[20], newmem[20];
+ 
+void show(struct block m[], int n)
+{
+    int i;
+    printf("Start\tSize\tOwner\n");
+    for (i = 0; i < n; i++)
+        printf("%d\t%d\t%s\n", m[i].start, m[i].size, m[i].name);
+}
+ 
+int main()
+{
+    int n, i, k = 0, addr = 0, freesz = 0, req, maxh = 0;
+    printf("Enter number of memory blocks: ");
+    scanf("%d", &n);
+    printf("Enter owner (or FREE) and size of each block:\n");
+    for (i = 0; i < n; i++) {
+        scanf("%s %d", mem[i].name, &mem[i].size);
+        mem[i].start = addr;
+        addr += mem[i].size;
+        if (strcmp(mem[i].name, "FREE") == 0 && mem[i].size > maxh)
+            maxh = mem[i].size;
+    }
+    printf("\nMemory before compaction:\n");
+    show(mem, n);
+    printf("Enter size of new process P5: ");
+    scanf("%d", &req);
+    printf("Largest hole = %d KB, so P5 (%d KB) cannot be allocated.\n",
+           maxh, req);
+ 
+    addr = 0;
+    for (i = 0; i < n; i++) {
+        if (strcmp(mem[i].name, "FREE") == 0) { freesz += mem[i].size; continue; }
+        newmem[k] = mem[i];
+        newmem[k].start = addr;
+        addr += mem[i].size;
+        k++;
+    }
+    strcpy(newmem[k].name, "FREE");
+    newmem[k].start = addr;
+    newmem[k].size = freesz;
+    k++;
+    printf("\nMemory after compaction:\n");
+    show(newmem, k);
+    if (freesz >= req)
+        printf("P5 allocated at address %d after compaction.\n", addr);
+    return 0;
+}
