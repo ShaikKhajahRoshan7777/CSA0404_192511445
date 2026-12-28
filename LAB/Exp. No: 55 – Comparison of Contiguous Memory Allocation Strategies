@@ -1,0 +1,50 @@
+#include <stdio.h>
+ 
+int nb, np, blk[10], prc[10];
+ 
+void simulate(int s, int *done, int *freemem, int *largest)
+{
+    int b[10], i, j, c, k, last = 0;
+    for (j = 0; j < nb; j++) b[j] = blk[j];
+    *done = 0;
+    for (i = 0; i < np; i++) {
+        k = -1;
+        for (c = 0; c < nb; c++) {
+            j = (s == 4) ? (last + c) % nb : c;
+            if (b[j] < prc[i]) continue;
+            if (s == 1 || s == 4) { k = j; break; }
+            if (k == -1 || (s == 2 && b[j] < b[k]) || (s == 3 && b[j] > b[k]))
+                k = j;
+        }
+        if (k != -1) { b[k] -= prc[i]; (*done)++; last = k; }
+    }
+    *freemem = *largest = 0;
+    for (j = 0; j < nb; j++) {
+        *freemem += b[j];
+        if (b[j] > *largest) *largest = b[j];
+    }
+}
+ 
+int main()
+{
+    int i, s, d, f, l, best = 1, bestd = -1;
+    char *name[5] = {"", "First Fit", "Best Fit", "Worst Fit", "Next Fit"};
+ 
+    printf("Enter number of blocks: ");
+    scanf("%d", &nb);
+    printf("Enter block sizes: ");
+    for (i = 0; i < nb; i++) scanf("%d", &blk[i]);
+    printf("Enter number of processes: ");
+    scanf("%d", &np);
+    printf("Enter process sizes: ");
+    for (i = 0; i < np; i++) scanf("%d", &prc[i]);
+ 
+    printf("\nStrategy\tAllocated\tFree memory\tLargest hole\n");
+    for (s = 1; s <= 4; s++) {
+        simulate(s, &d, &f, &l);
+        printf("%-10s\t%d of %d\t\t%d\t\t%d\n", name[s], d, np, f, l);
+        if (d > bestd) { bestd = d; best = s; }
+    }
+    printf("\nBest strategy for this input: %s\n", name[best]);
+    return 0;
+}
