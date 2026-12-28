@@ -1,0 +1,45 @@
+#include <stdio.h>
+ 
+int main()
+{
+    int part, n, i, p, total = 0, holes, h[10], need, sum = 0, maxh = 0;
+ 
+    printf("--- Internal Fragmentation (fixed partitions) ---\n");
+    printf("Enter partition size: ");
+    scanf("%d", &part);
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) {
+        printf("Enter size of P%d: ", i + 1);
+        scanf("%d", &p);
+        if (p > part)
+            printf("  P%d too large for a partition\n", i + 1);
+        else {
+            printf("  P%d in partition %d, internal fragmentation = %d KB\n",
+                   i + 1, i + 1, part - p);
+            total += part - p;
+        }
+    }
+    printf("Total internal fragmentation = %d KB\n", total);
+ 
+    printf("\n--- External Fragmentation (variable partitions) ---\n");
+    printf("Enter number of free holes: ");
+    scanf("%d", &holes);
+    printf("Enter hole sizes: ");
+    for (i = 0; i < holes; i++) {
+        scanf("%d", &h[i]);
+        sum += h[i];
+        if (h[i] > maxh) maxh = h[i];
+    }
+    printf("Enter size of new process: ");
+    scanf("%d", &need);
+    printf("Total free memory = %d KB, largest hole = %d KB\n", sum, maxh);
+    if (maxh >= need)
+        printf("Process can be allocated. No external fragmentation problem.\n");
+    else if (sum >= need)
+        printf("Process CANNOT be allocated although %d KB is free: "
+               "EXTERNAL FRAGMENTATION\n", sum);
+    else
+        printf("Not enough total memory.\n");
+    return 0;
+}
