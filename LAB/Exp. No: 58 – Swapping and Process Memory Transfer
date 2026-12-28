@@ -1,0 +1,37 @@
+#include <stdio.h>
+ 
+int main()
+{
+    int cap, n, i, j, size[10], inmem[10], cnt = 0, used = 0;
+    int disk[10], dcnt = 0, swaps = 0;
+ 
+    printf("Enter main memory size (KB): ");
+    scanf("%d", &cap);
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+    printf("Enter size of each process: ");
+    for (i = 0; i < n; i++) scanf("%d", &size[i]);
+ 
+    for (i = 0; i < n; i++) {
+        printf("\nLoading P%d (%d KB)\n", i + 1, size[i]);
+        while (used + size[i] > cap && cnt > 0) {
+            int out = inmem[0];
+            printf("  Not enough memory: swap OUT P%d (%d KB) to backing store\n",
+                   out + 1, size[out]);
+            used -= size[out];
+            disk[dcnt++] = out;
+            for (j = 0; j < cnt - 1; j++) inmem[j] = inmem[j + 1];
+            cnt--;
+            swaps++;
+        }
+        inmem[cnt++] = i;
+        used += size[i];
+        printf("  Swap IN P%d. Memory: ", i + 1);
+        for (j = 0; j < cnt; j++) printf("P%d ", inmem[j] + 1);
+        printf("(used %d/%d KB)  Backing store: ", used, cap);
+        for (j = 0; j < dcnt; j++) printf("P%d ", disk[j] + 1);
+        printf("\n");
+    }
+    printf("\nTotal swap-outs = %d\n", swaps);
+    return 0;
+}
